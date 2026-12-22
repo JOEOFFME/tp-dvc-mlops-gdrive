@@ -21,13 +21,14 @@ stages:
       size: 121955
     - path: src/prepare.py
       hash: md5
-      md5: da2c55774442efda7ddd5db5a0abc3c2
-      size: 701
+      md5: 10c776f43e4ac68467aaaba893682049
+      size: 699
     params:
       params.yaml:
         prepare:
           test_size: 0.2
           random_state: 42
+          data_version: v2
     outs:
     - path: data/test.csv
       hash: md5
@@ -40,26 +41,34 @@ stages:
   train:
     cmd: python src/train.py
     deps:
+    - path: data/test.csv
+      hash: md5
+      md5: 8aca9110f9608ceb46200c13f13279e6
+      size: 24796
     - path: data/train.csv
       hash: md5
       md5: 3233f115746657988b0ba9eaa5340f87
       size: 97652
     - path: src/train.py
       hash: md5
-      md5: 91efbad293a56b2a402abc76e12b455c
-      size: 704
+      md5: fffb1dd30d6d297368cd9a3191003a42
+      size: 2677
     params:
       params.yaml:
         train:
           model_type: RandomForestClassifier
-          n_estimators: 200
-          max_depth: 10
+          n_estimators: 100
+          max_depth: 5
           random_state: 42
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 53fcd03abd11c6ddc7196ea682d4bd4a
-      size: 940009
+      md5: b4038d27524c90c098e1b94752cb2ed6
+      size: 393865
+    - path: models/run_info.json
+      hash: md5
+      md5: 7f95841f72bd5cdbf1c2ad6b2865d1ee
+      size: 105
   evaluate:
     cmd: python src/evaluate.py
     deps:
@@ -69,8 +78,8 @@ stages:
       size: 24796
     - path: models/model.pkl
       hash: md5
-      md5: 53fcd03abd11c6ddc7196ea682d4bd4a
-      size: 940009
+      md5: b4038d27524c90c098e1b94752cb2ed6
+      size: 393865
     - path: src/evaluate.py
       hash: md5
       md5: 706ce16d0c1355a05aaca824934b974f
@@ -78,5 +87,5 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: 1bba484cd15891821253158e5b970475
+      md5: a3fe9b52c85b95bb024eff85382cf92c
       size: 178
