@@ -52,14 +52,14 @@ stages:
       params.yaml:
         train:
           model_type: RandomForestClassifier
-          n_estimators: 100
-          max_depth: 5
+          n_estimators: 200
+          max_depth: 10
           random_state: 42
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: b4038d27524c90c098e1b94752cb2ed6
-      size: 393865
+      md5: 53fcd03abd11c6ddc7196ea682d4bd4a
+      size: 940009
   evaluate:
     cmd: python src/evaluate.py
     deps:
@@ -69,8 +69,8 @@ stages:
       size: 24796
     - path: models/model.pkl
       hash: md5
-      md5: b4038d27524c90c098e1b94752cb2ed6
-      size: 393865
+      md5: 53fcd03abd11c6ddc7196ea682d4bd4a
+      size: 940009
     - path: src/evaluate.py
       hash: md5
       md5: 706ce16d0c1355a05aaca824934b974f
@@ -78,5 +78,5 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: a3fe9b52c85b95bb024eff85382cf92c
+      md5: 1bba484cd15891821253158e5b970475
       size: 178
