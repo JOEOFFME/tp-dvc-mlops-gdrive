@@ -6,3 +6,5 @@ mlartifacts/
 mlruns/
 outputs/
 __pycache__/
+
+data/new_data.csv
