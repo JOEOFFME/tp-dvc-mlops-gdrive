@@ -1,2 +1,8 @@
 .venv/
 /metrics.json
+
+mlflow.db
+mlartifacts/
+mlruns/
+outputs/
+__pycache__/

@@ -1,32 +1,15 @@
 import pandas as pd
 import yaml
 from sklearn.model_selection import train_test_split
-from pathlib import Path
 
-with open("params.yaml", "r") as f:
-    params = yaml.safe_load(f)
-
+p = yaml.safe_load(open("params.yaml"))["prepare"]
 df = pd.read_csv("data/raw.csv")
-
-X = df.drop(columns=["target"])
-y = df["target"]
-
-X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=params["prepare"]["test_size"],
-    random_state=params["prepare"]["random_state"],
-    stratify=y
-)
-
-train = X_train.copy()
-train["target"] = y_train
-
-test = X_test.copy()
-test["target"] = y_test
-
+train, test = train_test_split(df, test_size=p["test_size"],
+                               random_state=p["random_state"], stratify=df["target"])
+# The test set never changes, so v1 and v2 stay comparable
+if p["data_version"] == "v1":
+    train, _ = train_test_split(train, train_size=0.5,
+                                random_state=p["random_state"], stratify=train["target"])
 train.to_csv("data/train.csv", index=False)
 test.to_csv("data/test.csv", index=False)
-
-print(f"Training set: {train.shape}")
-print(f"Test set: {test.shape}")
+print(f"Training set: {train.shape}  Test set: {test.shape}")
